@@ -123,6 +123,37 @@ drop or shuffle the scene. The first-person voice is bound to its
 referents rather than merely present: it is "boiling me", "my
 broth", "I went cold" and "reheating me", in that order, so a
 third-person rewrite fails here instead of at the gate.
+
+Revision note (validator hardening; the line itself is unchanged).
+Mutant testing found that the checks above described the line
+more strictly than they enforced it. Unicode sentence punctuation
+(an ideographic full stop, a fullwidth exclamation mark) and a
+Unicode-dotted link slipped past the ASCII punctuation list and
+the link pattern; invisible characters outside the C categories
+(a braille blank, a combining grapheme joiner, a variation
+selector) slipped past the invisible-character check; the rating
+could be swapped to five or 999 stars, negated ("for not boiling
+me", "instead of not sleeping"), or supplemented with a second
+score ("5/5") or praise appended after the landing; the reviewed
+person could flip to she/her; and a short prefix or a repeated
+beat at the tail passed because nothing anchored the opening
+verdict or the closing landing and markers were only required to
+occur, not to occur once. The validator now closes those classes
+rather than enumerating instances: the text is restricted to
+plain ASCII letters, digits, single spaces, commas and the one
+closing full stop, which removes the Unicode punctuation, link,
+homoglyph, emoji and invisible-character bypasses at once; the
+opening "He gets two stars for boiling me at 2am instead of
+sleeping, " and the landing "then reheating me and calling it a
+fresh start." are anchored, pinning the rating's value and
+keeping anything from being prepended or appended; the two middle
+beats must survive as contiguous phrases, so a negation or a
+pronoun flip inside them fails; every marker and first-person
+binding must occur exactly once; the catalogue keeps exactly
+three commas; the only digit token is "2am", since the rating is
+spelled out; a spelled-out second score ("ten out of ten") is
+rejected; and pronoun counts and capitalisation are held to the
+scene as written (one "He", one "his", no she/her, no shouting).
 """
 
 import os
@@ -180,6 +211,42 @@ SENTENCE_PUNCTUATION = ".!?;:…"
 LINK_PATTERN = re.compile(
     r"(?i)(?:https?://|www\.|\b[a-z0-9-]+\.(?:com|net|org|io|fun|xyz)\b)"
 )
+# Plain spoken-review text only: ASCII letters and digits, single
+# spaces, commas and the closing full stop. Restricting the
+# alphabet closes whole bypass classes at once -- Unicode sentence
+# punctuation, Unicode-dotted links, homoglyphs, emoji, quotes and
+# parentheses, and invisible characters outside the C categories
+# (braille blank, combining joiner, variation selector) -- instead
+# of enumerating each one as it is discovered.
+ALLOWED_TEXT = re.compile(r"[A-Za-z0-9 ,.]+")
+# The verdict and the landing are anchored, not merely present:
+# the rating is two stars, stated as the sentence's verb, and the
+# line ends on the fresh start. Anchoring also leaves nowhere for
+# a prefix or an appended afterthought to hide.
+OPENING = "He gets two stars for boiling me at 2am instead of sleeping, "
+LANDING = "then reheating me and calling it a fresh start."
+# The two middle beats as contiguous phrases. Whole-word markers
+# alone let a negation or a pronoun flip sit inside a beat
+# ("not in my broth", "her fork", "never went cold") while every
+# marker still occurred in order.
+SCENE_PHRASES = (
+    "parking his fork in my broth like a bookmark",
+    "scrolling until I went cold",
+)
+# A second score spelled out in words, which the star-rating check
+# cannot see. The slash form ("5/5") is already excluded by the
+# plain-text alphabet above.
+SECOND_SCORE_PATTERN = re.compile(
+    r"(?i)\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)"
+    r"\s+out of\s+"
+    r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b"
+    r"|\bthumbs?\s+(?:up|down)\b"
+)
+# Pronoun counts for the scene as written: one reviewed person
+# (He/his), the noodle speaking (me twice, my once, I once), and
+# the reheat called "it". A stray extra pronoun is a second
+# character or a flipped referent entering the review.
+PRONOUN_COUNTS = {"He": 1, "his": 1, "me": 2, "my": 1, "I": 1, "it": 1}
 
 
 def check_line(line):
@@ -191,9 +258,14 @@ def check_line(line):
     exactly one star rating, every load-bearing marker present as
     a whole word in narrative order, the noodle speaking in the
     first person bound to its referents, and exactly one closing
-    full stop with no other sentence punctuation. Returns the
-    line unchanged when it passes; raises ValueError with a plain
-    explanation when it does not.
+    full stop with no other sentence punctuation. It must also be
+    plain ASCII text, open on the two-star verdict and close on
+    the fresh-start landing, keep the two middle beats as
+    contiguous phrases, carry each marker and binding exactly
+    once, and hold the catalogue to three commas with "2am" as
+    its only digit token. Returns the line unchanged when it
+    passes; raises ValueError with a plain explanation when it
+    does not.
     """
     if not isinstance(line, str):
         raise ValueError("entry must be a string")
@@ -220,6 +292,11 @@ def check_line(line):
         raise ValueError("entry must not contain invisible characters")
     if LINK_PATTERN.search(line):
         raise ValueError("entry must not contain a link")
+    if ALLOWED_TEXT.fullmatch(line) is None:
+        raise ValueError(
+            "entry must be plain ASCII letters, digits, spaces, "
+            "commas and one closing full stop"
+        )
     if not MIN_LENGTH <= len(line) <= MAX_LENGTH:
         raise ValueError(
             "entry must be %d-%d characters, got %d"
@@ -239,6 +316,41 @@ def check_line(line):
             "entry must contain no sentence punctuation before "
             "its closing full stop"
         )
+    # Anchored verdict and landing: the rating's value is two
+    # stars, the boiling is instead of sleeping, and the fresh
+    # start is the last thing said. Without anchors a prefix, an
+    # appended compliment or a second score could ride along
+    # while every marker still occurred in order.
+    if not line.startswith(OPENING):
+        raise ValueError("entry must open on the two-star verdict")
+    if not line.endswith(LANDING):
+        raise ValueError("entry must land on the fresh start")
+    # Four beats, three commas: the catalogue rhythm is the
+    # sentence's structure, not decoration to add clauses to.
+    if line.count(",") != 3:
+        raise ValueError("entry must keep its three catalogue commas")
+    # The rating is spelled out, so "2am" is the only digit token
+    # the scene needs; any other number is a second score or a
+    # detail that was never in the night.
+    if re.findall(r"[0-9]+[A-Za-z]*", line) != ["2am"]:
+        raise ValueError("entry's only digit token must be 2am")
+    if SECOND_SCORE_PATTERN.search(line):
+        raise ValueError("entry must not carry a second score")
+    # One reviewed person, consistently he/his, and no shouting:
+    # capitals belong to the opening "He" and the noodle's "I".
+    if re.search(r"\b(?:she|her|hers)\b", line):
+        raise ValueError("entry must keep the reviewed person he/his")
+    for pronoun, expected in PRONOUN_COUNTS.items():
+        if len(re.findall(r"\b%s\b" % pronoun, line)) != expected:
+            raise ValueError(
+                "entry must use %r exactly %d time(s)"
+                % (pronoun, expected)
+            )
+    if any(
+        word not in ("He", "I") and word != word.lower()
+        for word in re.findall(r"[A-Za-z]+", line)
+    ):
+        raise ValueError("entry must not shout in capitals")
     # The star rating is the review's verdict, stated once. A
     # second rating, or a stray extra mention of stars, would
     # muddy which score he actually got.
@@ -252,11 +364,15 @@ def check_line(line):
     # unordered test would let the night be told backwards.
     position = -1
     for marker in NOODLE_MARKERS:
-        match = re.search(r"\b%s\b" % re.escape(marker), line)
-        if match is None:
+        matches = list(
+            re.finditer(r"\b%s\b" % re.escape(marker), line)
+        )
+        if len(matches) != 1:
             raise ValueError(
-                "entry must carry the noodle detail %r" % marker
+                "entry must carry the noodle detail %r exactly once"
+                % marker
             )
+        match = matches[0]
         if match.start() <= position:
             raise ValueError(
                 "noodle detail %r is out of narrative order" % marker
@@ -267,16 +383,34 @@ def check_line(line):
     # about a packet.
     position = -1
     for binding in FIRST_PERSON_BINDINGS:
-        match = re.search(binding, line)
-        if match is None:
+        matches = list(re.finditer(binding, line))
+        if len(matches) != 1:
             raise ValueError(
-                "entry must speak as the noodle (%r missing)" % binding
+                "entry must speak as the noodle (%r exactly once)"
+                % binding
             )
+        match = matches[0]
         if match.start() <= position:
             raise ValueError(
                 "first-person beat %r is out of order" % binding
             )
         position = match.start()
+    # The middle beats contiguous and in order, so nothing --
+    # negation, pronoun flip, inserted aside -- can sit inside a
+    # beat while its markers still occur.
+    position = -1
+    for phrase in SCENE_PHRASES:
+        matches = list(re.finditer(re.escape(phrase), line))
+        if len(matches) != 1:
+            raise ValueError(
+                "entry must carry the scene beat %r exactly once"
+                % phrase
+            )
+        if matches[0].start() <= position:
+            raise ValueError(
+                "scene beat %r is out of narrative order" % phrase
+            )
+        position = matches[0].start()
     return line
 
 
