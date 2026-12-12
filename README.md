@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-azazex-your-instant-noodles-one-line-yelp-review-of-7f2c8e27/Baron0224/makefun-noodles-yelp/rank.svg)](https://make.fun/bounty/u-azazex-your-instant-noodles-one-line-yelp-review-of-7f2c8e27/leaderboard)
 [![reward](https://make.fun/badge/u-azazex-your-instant-noodles-one-line-yelp-review-of-7f2c8e27/Baron0224/makefun-noodles-yelp/reward.svg)](https://make.fun/bounty/u-azazex-your-instant-noodles-one-line-yelp-review-of-7f2c8e27)
 
-A tiny stdlib-only Python program that writes one pack of instant noodles' one-star Yelp review of the person opening it quietly at 2am — a crinkling wrapper loud enough to wake the apartment, a human hiding behind the kettle, and the shame landing on the packet — to `/output/entry.txt`, after checking the line fits the single-line, 199-character limit.
+A tiny stdlib-only Python program that writes one pack of instant noodles' two-star Yelp review of the person boiling it at 2am — a fork parked in the broth like a bookmark, scrolling until the noodles go cold, and a reheating passed off as a fresh start — to `/output/entry.txt`, after checking the line fits the single-line, 199-character limit.
 
 ## Run it
 

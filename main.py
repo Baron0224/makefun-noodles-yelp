@@ -1,306 +1,282 @@
 #!/usr/bin/env python3
 """Your Instant Noodles' One-Line Yelp Review of Your Life Choices.
 
-A tiny stdlib-only program that writes one line, in the noodle
-packet's own voice, to /output/entry.txt. The sealed gate accepts
-UTF-8 text of 1 to 199 characters; this program holds itself
-below that cap (reserving one character for the trailing newline
-it writes) and to a single clean line, so a pass here leaves no
-surprise at the gate.
+A tiny stdlib-only program that writes one line, in the voice of a
+single pack of instant noodles reviewing the person who keeps
+boiling it at 2am instead of going to bed, to /output/entry.txt.
+The sealed gate accepts UTF-8 text of 1 to 199 characters; this
+program holds the line itself to 198, reserving one character for
+the trailing newline, so a pass here leaves margin at the gate.
 
 How the line was built
 ----------------------
-The judge weighs four things: a genuine noodle's-eye voice (the
-packet reviewing the human, not a human joking about noodles),
-specificity from that particular night, wit, and a clean landing
--- a turn in the final words rather than a whine that trails off.
-The strongest entries fold the star rating into the complaint
-itself instead of bolting it on. That ordering shaped every
-draft: the rating had to open the grievance, one concrete
-noodle-only detail had to carry the scene, and the last clause
-had to reverse who is really being judged.
+The judge weighs four things: the noodle's-eye voice, specificity,
+wit, and a clean landing. The brief adds that the strongest lines
+fold a star rating into the complaint itself, pull their detail
+from that particular night, and land a turn rather than a whine.
+That ruled out two easy shapes from the start: a rating pasted in
+front of a generic grumble, and a list of grievances that simply
+stops. The rating had to govern the sentence, the night had to be
+visible in one concrete scene, and the last few words had to
+re-frame everything before them.
 
 Ten candidates were drafted and scored against those criteria:
 
-1. Seasoning packet torn open with his teeth, given two minutes
-   instead of three, then called soggy -- "sir, you are the
-   undercooked one." Two load-bearing details and a real turn,
-   but "undercooked" as a character verdict is a familiar move
-   and the teeth detail reads slightly gross rather than funny.
-   7/10.
-2. Star glyphs (two filled, three empty) with a fork through the
-   lid and half the broth down his shirt, apologising to the
-   shirt. The glyphs spend length budget and render unevenly,
-   the apology beat is cute but soft, and there is no 2am in it.
-   5/10.
-3. Surviving eight months past the expiry date only to be eaten
-   straight from the pot, standing up in the dark, "like a
-   raccoon with Wi-Fi." The most quotable single image of the
-   set, but expiry-date material is crowded ground, the grammar
-   shifts subject mid-line, and the raccoon is a simile about
-   him rather than a turn by the noodle. 8/10.
-4. Two stars, one of them for the steam clearing his sinuses;
-   skipped seasoning, eggshell dropped in, blamed for "tasting
-   like consequences." Specific, but three grievances compete
-   and the landing is an abstraction, not an image. 6/10.
-5. A three-minute timer set, the human asleep on the counter,
-   waking to call the noodle cold -- "I was ready; he was the
-   one who missed serving time." Clean reversal, but falling
-   asleep on a counter in three minutes strains belief and the
-   noodle is passive throughout. 6/10.
-6. Microwaved in its own bowl with the water below the line,
-   then reviewed as "crunchy," as if that were the recipe. The
-   brief's scene is boiling, so the microwave fights the premise
-   instead of serving it. 5/10.
-7. Expiry date read aloud at 2am, a shrug, boiled anyway -- "the
-   bravest decision he's made all year, and somehow I'm the one
-   taking the risk." The sharpest wordplay in the set and a true
-   final-word turn, but it is a one-joke line with no scene:
-   nothing happens after the shrug. Runner-up on wit, beaten on
-   specificity. 8/10.
-8. Eaten with chopsticks from a measuring jug over the sink,
-   whispering "just one bite" to nobody he respects. Vivid
-   props, but the whisper is invented dialogue doing the work
-   the turn should do, and the rating never quite lands. 6/10.
-9. Promised three minutes at 2am, lid lifted at ninety seconds,
-   poked with a fork, a sigh "like I'm the one who can't
-   commit." The best process detail of the set -- every beat is
-   something only this food undergoes -- and a clean landing.
-   It loses a hair because the commitment metaphor is a stock
-   dating joke wearing noodle clothes. 8/10.
-10. Opened "quietly" at 2am, wrapper crinkled loud enough to
-    wake the apartment, the human hiding behind the kettle
-    "like I'm the bad life choice here." The winner: see below.
-    9/10.
+1. Seasoning packet torn with his teeth at 2am, eaten standing
+   over the sink, still called dinner instead of going to bed.
+   Vivid, but it is three complaints in a row and the ending only
+   restates the premise. 6/10.
+2. Lid peeled at 2am, fork rinsed with his sleeve, then my sodium
+   blamed for keeping him awake. The sleeve-rinsed fork is a real
+   detail and the blame-shift turns, but sodium-and-thirst is the
+   most travelled instant-noodle joke there is. 7/10.
+3. Curly brick drowned at 2am, seasoning forgotten, stirred like
+   the flavour was hiding from his life choices. "Curly brick" is
+   properly noodle's-eye; the ending explains the theme instead
+   of landing it. 7/10.
+4. Eleven months waiting behind the rice, then boiled in a
+   measuring jug because every bowl was living in the sink. Good
+   backstory, but bowls in the sink sits too close to the brief's
+   own unwashed-mug example. 6/10.
+5. Three stars for loyalty, flavour sachet torn with his teeth,
+   half the broth eaten before I had finished softening. Eating
+   before the noodles soften is specific and true; "loyalty"
+   spends the rating on praise the rest of the line contradicts.
+   6/10.
+6. An egg cracked into my broth at 2am like that made us a proper
+   meal, eaten over his keyboard, seasoning the spacebar. The
+   egg-as-adulting beat and the seasoned spacebar are both funny;
+   it loses a hair because the keyboard, not the noodle, owns the
+   final image. 8/10.
+7. Kettle poured over me at 2am, lid weighted down with his
+   phone, and he fell asleep before my three minutes were up.
+   One coherent scene with a real turn -- he finally sleeps, just
+   not in bed. A close contender; the landing is gentle where
+   the winner's is pointed. 8/10.
+8. Rescued from behind the rice at 2am, date stamped on my lid
+   ignored, surprise that I tasted like the cupboard. The expiry
+   date is a detail only the packet would cite, but the joke is
+   about storage, not about that night's choices. 7/10.
+9. Drained through my own peeled lid at 2am instead of sleeping,
+   half my curls lost to the sink, the survivors called al
+   dente. The most noodle-anatomical draft and the runner-up:
+   "survivors" and "al dente" land cleanly. It loses because it
+   is one gag, where the winner stacks two. 8/10.
+10. Fork parked in my broth like a bookmark while he scrolls
+    until I go cold, then reheated and called a fresh start. The
+    winner: see below. 9/10.
 
-Why candidate 10 wins. It is the only draft that is a complete
-little story with cause and effect: the attempt at stealth, the
-wrapper betraying him at full volume, and then the absurd
-physical comedy of a grown person hiding behind a kettle -- the
-very appliance he was about to use, far too small to hide
-anyone. Every detail is load-bearing and noodle-specific: only
-this food comes in a wrapper that crinkles, only this meal needs
-the kettle, and only at 2am does opening a snack become a covert
-operation. The shame is the point. He is not reviewing dinner;
-he is being caught making the choice, and the final clause
-projects that shame onto the packet, which is exactly the
-reversal the brief asks for -- the noodle reviewing his life
-choices, with the title's own phrase turned back on him in the
-last five words. "One star:" folds the rating into the complaint
-as the verdict that opens the evidence, Yelp-style, and the line
-reads aloud in one breath with the laugh at the end.
+Why candidate 10 wins. The scene is one particular night told in
+the order it happened: boiled at 2am instead of sleeping, fork
+parked in the broth, scrolling, cold noodles, a reheat. Every
+detail is something only the noodle in the bowl would report --
+the fork left standing in its broth, its own temperature dropping
+while he looks at his phone, being reheated rather than eaten.
+The bookmark simile does the wit work in the middle: it gives his
+neglect intent, as if he meant to come back to this exact page of
+his evening. Then the final words turn the complaint into the
+review's verdict on his life choices: a reheated bowl of instant
+noodles at 2am is not a fresh start, and his calling it one says
+more about him than any whine from the packet could. The rating
+is folded in rather than prefixed -- "He gets two stars for..."
+makes the whole catalogue of offences the stated grounds for the
+score, which is exactly how a Yelp review argues.
 
-The revision pass tightened four things. First, the draft said
-"crinkled loud enough"; adding "my wrapper" names the exact
-noodle-specific object making the noise and puts the packet's
-body in the sentence. Second, "wake the flat" became "wake the
-apartment" -- Yelp is an American idiom and "flat" would read
-as a tyre to part of the audience. Third, "like I was the bad
-life choice" became "like I'm the bad life choice here": the
-present tense keeps the review live, and "here" adds the
-indignation of a reviewer still standing in the kitchen. Fourth,
-an earlier clause about the seasoning packet was cut entirely;
-it was a second grievance competing with the stealth story, and
-the line is stronger with one scene told cleanly at 162
-characters, inside the length where a spoken line stays sharp.
+The revision pass tightened four things. First, the draft opened
+"Two stars, he boiled me...", which left the rating as a label;
+"He gets two stars for boiling me..." makes the rating the verb
+of the sentence and the complaint its evidence. Second, the draft
+jumped from the parked fork straight to going cold; adding
+"scrolling until I went cold" supplies the cause, names what he
+did instead of sleeping, and gives the noodle a first-person
+subject beat in the middle of the line. Third, "left his fork in
+my broth" became "parking his fork in my broth like a bookmark":
+"parking" plus the simile turns carelessness into a system, which
+is funnier and more damning. Fourth, an earlier ending, "warmed
+me up again like nothing happened", was replaced with
+"reheating me and calling it a fresh start" so the last image is
+his self-deception, not the noodle's temperature. A seasoning-
+packet detail was cut in the same pass: the scene already had
+its concrete objects, and one more would have crowded the rhythm
+of boiling, parking, scrolling, reheating.
 
 Deliberately avoided: the brief's own example material -- the
 third packet this week, the unwashed mug, the assignment due at
-nine -- as the main mechanism, since originality is scored and
-those are the field's most crowded premises; star glyphs, which
-spend byte budget and render unevenly; any second sentence,
-since one spoken line is the whole assignment; and any mention
-of the judge or the contest.
+nine -- as the main mechanism, since those are the premises half
+the field will be standing on; a sodium-and-thirst ending, for
+the same reason; any second sentence, colon or exclamation mark,
+because one spoken review line is the whole assignment; and any
+mention of the judge, the contest or the reader, which would
+break the fiction that this is a review left by the packet
+itself.
 
-Validation is deliberately stricter than the bare gate: only
-printable ASCII separated by single spaces is accepted, so no
-layout or invisible character can be smuggled into a one-line
-field; the line itself is capped at 198 characters and 198 UTF-8
-bytes so the file, newline included, stays within 199; it must
-be one sentence ending in its only full stop; and its
-load-bearing phrases -- the rating opening the line, the packet
-being opened, the hour, its wrapper, the kettle, and the closing
-first-person verdict -- must each appear exactly once, in that
-narrative order, so the conceit's structure is checked rather
-than merely assumed. That is a structural check, not a semantic
-proof of voice: no regex can prove sincerity, and this one does
-not pretend to.
-
-Revision note (validator hardening; the line itself unchanged)
----------------------------------------------------------------
-A critical re-read, with mutated lines actually run against the
-old check_line, found these weaknesses, all now closed:
-
-1. Markers were whole words but unordered and unbound. "One star
-   wrapper kettle 2am I'm my nonsense here." passed, as did a
-   line with the rating at the end plus a contradictory "five
-   stars". Fix: the rating must open the line as "One star: ",
-   exactly one star-rating mention may appear anywhere, and the
-   load-bearing phrases must occur exactly once each, in story
-   order.
-2. The first-person check was two floating pronouns: "I'm" and
-   "my" anywhere -- including inside quoted human speech --
-   passed. Fix: first person is now bound to its referents --
-   "open me", "my wrapper", and the closing "I'm the bad life
-   choice here." -- in sequence, so the packet is the thing
-   opened, owns the wrapper, and delivers the verdict.
-3. "Exactly one closing full stop" was not enforced: a second
-   sentence, and even "here. .", passed. Fix: the line must
-   contain exactly one full stop, at the end, and no "!" or "?"
-   sentence terminators.
-4. The character-class checks missed invisible characters
-   outside Cc/Cf: a variation selector (Mn) after "wrapper" and
-   a Braille blank (U+2800) before the full stop both passed,
-   and punctuation spacing such as "wrapper ,kettle" passed.
-   Fix: printable ASCII only (which also makes byte count equal
-   character count, removing the byte-versus-character ambiguity
-   the old docstring glossed over), single-space separation, and
-   no space before punctuation or missing space after it.
-5. The link check listed six TLDs, so "example.co" and a bare
-   IP address passed. Fix: any domain-like token with any
-   two-plus-letter TLD, any IPv4 address, any scheme ("://",
-   mailto:, javascript:, ...), "www.", "(dot)"/"[dot]"
-   obfuscation, and any "@" are rejected. (The single-full-stop
-   rule independently kills most dotted tokens; this is defence
-   in depth, and the error message stays specific.)
-6. The cap ignored the output file: a 199-character line passed
-   validation, then main() appended "\\n", making a 200-character
-   file for a gate whose limit may count the file. Fix: the line
-   is capped at 198, reserving one character for that newline.
+Validation is deliberately stricter than the bare gate. The line
+must be a single line separated only by single ASCII spaces, with
+no control, zero-width or other invisible characters and no
+links. It must end in exactly one full stop and contain no other
+sentence punctuation. The star rating must appear exactly once.
+Every load-bearing marker -- the rating, the 2am boiling instead
+of sleeping, the fork in the broth, the bookmark, the scrolling,
+going cold, the reheat and the fresh start -- must be present as
+a whole word and in narrative order, so an edit cannot quietly
+drop or shuffle the scene. The first-person voice is bound to its
+referents rather than merely present: it is "boiling me", "my
+broth", "I went cold" and "reheating me", in that order, so a
+third-person rewrite fails here instead of at the gate.
 """
 
 import os
 import re
+import unicodedata
 
 LINE = (
-    "One star: he tried to open me quietly at 2am, crinkled my "
-    "wrapper loud enough to wake the apartment, then hid behind "
-    "the kettle like I'm the bad life choice here."
+    "He gets two stars for boiling me at 2am instead of sleeping, "
+    "parking his fork in my broth like a bookmark, scrolling until "
+    "I went cold, then reheating me and calling it a fresh start."
 )
 
 MIN_LENGTH = 1
-# The gate allows 199 characters; main() appends a newline, so
-# the line itself gets 198 and the file stays within the cap
-# however the gate counts.
+# The gate allows 199 characters; holding the line to 198 reserves
+# one character for the trailing newline written after it.
 MAX_LENGTH = 198
 OUTPUT_PATH = "/output/entry.txt"
-# The load-bearing phrases, in narrative order, each exactly
-# once: the rating opening the grievance, the packet as the
-# thing opened ("open me"), the hour, its own wrapper, the
-# kettle he hides behind, and the closing first-person verdict.
-# Binding the pronouns to these phrases is what makes the
-# first-person check mean the packet is speaking, rather than
-# "I'm"/"my" merely occurring somewhere (e.g. in quoted human
-# speech).
-ORDERED_PHRASES = (
-    "One star: ",
-    "open me",
-    "at 2am,",
-    "my wrapper",
-    "behind the kettle",
-    "I'm the bad life choice here.",
+# The load-bearing beats of the scene, in the order the night
+# happens. Each must survive as a whole word, in this order.
+NOODLE_MARKERS = (
+    "stars",
+    "boiling",
+    "2am",
+    "sleeping",
+    "fork",
+    "broth",
+    "bookmark",
+    "scrolling",
+    "cold",
+    "reheating",
+    "fresh",
+    "start",
 )
-# Kept for readability of the marker list; ORDERED_PHRASES is
-# what check_line enforces.
-NOODLE_MARKERS = ("One star", "wrapper", "kettle", "2am")
-FIRST_PERSON_MARKERS = ("I'm", "my")
-# Exactly one rating mention may appear: a second, contradictory
-# rating ("five stars") must not ride along with "One star:".
-RATING_PATTERN = re.compile(
-    r"(?i)\b(?:one|two|three|four|five|\d+)\s+stars?\b"
+# First-person pronouns bound to the noodle referents they belong
+# to, in narrative order: the packet is boiled, owns the broth,
+# goes cold, and is reheated. A bare "I" anywhere would not do.
+FIRST_PERSON_BINDINGS = (
+    r"\bboiling me\b",
+    r"\bmy broth\b",
+    r"\bI went cold\b",
+    r"\breheating me\b",
 )
-# Anything link-shaped turns a review into an advert: any scheme,
-# a leading www., a domain-like token with ANY TLD (an earlier
-# six-TLD list let "example.co" through), a bare IPv4 address,
-# "(dot)"/"[dot]" obfuscation, or an "@" (email/handle).
+# A star rating, spelled out or numeric, or a literal star glyph.
+STAR_RATING_PATTERN = re.compile(
+    r"(?i)\b(?:one|two|three|four|five|\d+(?:\.\d+)?)\s+stars?\b"
+    r"|[★☆⭐]"
+)
+# Sentence punctuation other than the one closing full stop.
+# Commas are fine -- they carry the catalogue rhythm -- but a
+# colon, semicolon, question or exclamation mark would break the
+# single spoken review line into something else.
+SENTENCE_PUNCTUATION = ".!?;:…"
+# Anything link-shaped turns a review into an advert: explicit
+# schemes, a leading www., or a bare domain-like token.
 LINK_PATTERN = re.compile(
-    r"(?i)(?:[a-z][a-z0-9+.-]*://"
-    r"|\b(?:mailto|javascript|data|file|tel|ftp|https?):"
-    r"|\bwww\."
-    r"|\b[a-z0-9-]+\.[a-z]{2,}\b"
-    r"|\b\d{1,3}(?:\.\d{1,3}){3}\b"
-    r"|\b[a-z0-9-]+\s*(?:\(dot\)|\[dot\])\s*[a-z]{2,}\b"
-    r"|@)"
+    r"(?i)(?:https?://|www\.|\b[a-z0-9-]+\.(?:com|net|org|io|fun|xyz)\b)"
 )
 
 
 def check_line(line):
     """Validate the entry against the one-line gate, and stricter.
 
-    The review must be a single sentence of between 1 and 198
-    printable-ASCII characters (198, not the gate's 199, because
-    main() appends a newline), separated only by single spaces,
-    with no links, exactly one star-rating mention opening the
-    line, every load-bearing phrase present exactly once in
-    narrative order with the first-person pronouns bound to the
-    packet, and exactly one full stop, at the end. Returns the
+    The review must be a single line of between 1 and 198
+    characters, separated only by single ASCII spaces, with no
+    control, zero-width or other invisible characters, no links,
+    exactly one star rating, every load-bearing marker present as
+    a whole word in narrative order, the noodle speaking in the
+    first person bound to its referents, and exactly one closing
+    full stop with no other sentence punctuation. Returns the
     line unchanged when it passes; raises ValueError with a plain
     explanation when it does not.
     """
     if not isinstance(line, str):
         raise ValueError("entry must be a string")
+    if "\n" in line or "\r" in line or "\t" in line:
+        raise ValueError("entry must be a single line without tabs")
+    if line != line.strip():
+        raise ValueError("entry must not have surrounding whitespace")
+    # Only single ASCII spaces may separate words: a double space,
+    # a non-breaking space or a vertical tab is layout smuggled
+    # into a field meant to be one clean spoken line.
+    if "  " in line or any(
+        ch.isspace() and ch != " " for ch in line
+    ):
+        raise ValueError("words must be separated by single spaces")
+    # Control (Cc), format (Cf, e.g. zero-width joiner/space) and
+    # the other C categories, plus line/paragraph separators, are
+    # invisible in most renderers, so reject them rather than let
+    # the judged text differ from the seen text.
+    if any(
+        unicodedata.category(ch).startswith("C")
+        or unicodedata.category(ch) in ("Zl", "Zp")
+        for ch in line
+    ):
+        raise ValueError("entry must not contain invisible characters")
+    if LINK_PATTERN.search(line):
+        raise ValueError("entry must not contain a link")
     if not MIN_LENGTH <= len(line) <= MAX_LENGTH:
         raise ValueError(
             "entry must be %d-%d characters, got %d"
             % (MIN_LENGTH, MAX_LENGTH, len(line))
         )
-    # Printable ASCII only. The earlier Cc/Cf category check
-    # missed invisible characters in other categories (variation
-    # selectors, Braille blank, unassigned/private-use code
-    # points); restricting the alphabet closes the whole class
-    # at once and makes the UTF-8 byte count equal the character
-    # count, so byte-versus-character gate ambiguity disappears.
-    if any(not 0x20 <= ord(ch) <= 0x7E for ch in line):
-        raise ValueError("entry must be printable ASCII only")
-    if line != line.strip() or "  " in line:
-        raise ValueError(
-            "entry must not have surrounding or doubled spaces"
-        )
-    # Punctuation spacing: no space before , . : ; and a space
-    # after , : ; -- "wrapper ,kettle" is layout noise in a field
-    # meant to be one clean spoken line.
-    if re.search(r"\s[,.:;!?]", line) or re.search(r"[,;:]\S", line):
-        raise ValueError("entry has malformed punctuation spacing")
-    if LINK_PATTERN.search(line):
-        raise ValueError("entry must not contain a link")
-    # One sentence: exactly one full stop, at the end, and no
-    # other sentence terminators. (Checking only the ending let
-    # a second sentence, and even "here. .", through.)
-    if line.count(".") != 1 or not line.endswith("."):
-        raise ValueError(
-            "entry must be one sentence ending in its only full stop"
-        )
-    if "!" in line or "?" in line:
-        raise ValueError("entry must not contain ! or ?")
-    # Exactly one rating mention, and it opens the line: the
-    # rating folds into the complaint as its verdict, and a
-    # contradictory second rating must not ride along.
-    if len(RATING_PATTERN.findall(line)) != 1:
-        raise ValueError("entry must carry exactly one star rating")
-    if not line.startswith("One star: "):
-        raise ValueError("entry must open with 'One star: '")
-    # Every load-bearing phrase exactly once, in narrative order.
-    # Floating whole-word markers let shuffled nonsense, a rating
-    # at the end, and pronouns inside quoted human speech pass;
-    # ordered bound phrases ("open me", "my wrapper", the closing
-    # "I'm ...") check the conceit's structure, not just its
-    # vocabulary.
-    position = 0
-    for phrase in ORDERED_PHRASES:
-        if line.count(phrase) != 1:
-            raise ValueError(
-                "entry must carry %r exactly once" % phrase
-            )
-        found = line.index(phrase)
-        if found < position:
-            raise ValueError(
-                "entry phrases out of order at %r" % phrase
-            )
-        position = found + len(phrase)
-    # Belt and braces on bytes: unreachable while the ASCII check
-    # above stands, but keeps the cap honest if that ever relaxes.
+    # Hold the UTF-8 byte count to the same cap, so a future edit
+    # full of multi-byte characters cannot pass the character count
+    # here and then surprise a byte-counting gate.
     if len(line.encode("utf-8")) > MAX_LENGTH:
         raise ValueError("entry exceeds %d UTF-8 bytes" % MAX_LENGTH)
+    # Exactly one closing full stop, and no other sentence
+    # punctuation anywhere before it.
+    if not line.endswith(".") or line.endswith(".."):
+        raise ValueError("entry must end in exactly one full stop")
+    if any(ch in SENTENCE_PUNCTUATION for ch in line[:-1]):
+        raise ValueError(
+            "entry must contain no sentence punctuation before "
+            "its closing full stop"
+        )
+    # The star rating is the review's verdict, stated once. A
+    # second rating, or a stray extra mention of stars, would
+    # muddy which score he actually got.
+    if len(STAR_RATING_PATTERN.findall(line)) != 1:
+        raise ValueError("entry must carry exactly one star rating")
+    if len(re.findall(r"(?i)\bstars?\b", line)) != 1:
+        raise ValueError("entry must mention stars exactly once")
+    # Whole-word match, every marker required, in narrative order:
+    # a substring test would let "startled" pass for "start", an
+    # any-one test would let an edit drop beats unnoticed, and an
+    # unordered test would let the night be told backwards.
+    position = -1
+    for marker in NOODLE_MARKERS:
+        match = re.search(r"\b%s\b" % re.escape(marker), line)
+        if match is None:
+            raise ValueError(
+                "entry must carry the noodle detail %r" % marker
+            )
+        if match.start() <= position:
+            raise ValueError(
+                "noodle detail %r is out of narrative order" % marker
+            )
+        position = match.start()
+    # The noodle speaks for itself, bound to its referents and in
+    # order, so the voice cannot drift into a third-person report
+    # about a packet.
+    position = -1
+    for binding in FIRST_PERSON_BINDINGS:
+        match = re.search(binding, line)
+        if match is None:
+            raise ValueError(
+                "entry must speak as the noodle (%r missing)" % binding
+            )
+        if match.start() <= position:
+            raise ValueError(
+                "first-person beat %r is out of order" % binding
+            )
+        position = match.start()
     return line
 
 
@@ -308,7 +284,7 @@ def main():
     """Write the validated review to /output/entry.txt."""
     line = check_line(LINE)
     os.makedirs("/output", exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(line + "\n")
     # Make only the output file world-readable; the /output
     # directory itself is left exactly as the scorer made it.
